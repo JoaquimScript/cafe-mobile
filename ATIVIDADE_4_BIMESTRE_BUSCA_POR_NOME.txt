@@ -1,0 +1,32 @@
+4º BIMESTRE — PROJETO CAFÉ MOBILE
+FUNCIONALIDADE ESCOLHIDA: BUSCA POR NOME (DIA 6)
+
+OBJETIVO
+Permitir que o usuário encontre produtos do cardápio digitando o nome,
+sem precisar percorrer manualmente todos os itens.
+
+COMO FOI DESENVOLVIDA
+- index.html: foi criado o campo <input type="search" id="busca-produto">.
+- js/app.js: o evento "input" chama mostrarCardapio() a cada digitação.
+- js/app.js: a função normalizarBusca() remove acentos e ignora maiúsculas/minúsculas.
+- js/app.js: .includes() procura pelo nome e o resultado também respeita a categoria selecionada.
+- O app mostra a quantidade de produtos encontrados ou uma mensagem caso não haja correspondências.
+- O botão "Limpar" restaura o cardápio sem apagar os produtos escolhidos no pedido.
+- css/style.css: foi criado um painel de busca responsivo para o celular.
+
+DEMONSTRAÇÃO SUGERIDA
+1. Abra o app e confira os 10 produtos do cardápio.
+2. No campo "Nome do produto", digite "espresso": aparece 1 produto.
+3. Apague e digite "frappe": encontra "Frappé" sem acento.
+4. Digite "cookie" e toque em "Cafés": o app informa que não achou produtos.
+5. Toque em "Todos" e depois em "Limpar": o cardápio inteiro volta a aparecer.
+6. Adicione um item ao pedido para mostrar que o carrinho continua funcionando.
+
+A funcionalidade escolhida para esta entrega é apenas BUSCA POR NOME.
+As outras funcionalidades dos Dias 1 a 6 permanecem no aplicativo porque
+fazem parte do projeto acumulativo anterior.
+
+OBSERVAÇÃO SOBRE EVIDÊNCIAS
+Para comprovar a execução no Teams, faça capturas reais do app aberto
+no navegador ou celular mostrando uma pesquisa com resultados.
+Não foram incluídas imagens de execução fictícias neste pacote.

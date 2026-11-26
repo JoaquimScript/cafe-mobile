@@ -1,0 +1,609 @@
+/* ==========================================================
+   Café Mobile - estilos
+   Mobile-first: escrevemos primeiro para a tela do celular.
+   ========================================================== */
+
+/* Variáveis de cor: mude aqui para personalizar o app inteiro */
+:root {
+  --cor-principal: #6f4e37;   /* marrom café */
+  --cor-destaque: #d4a373;    /* caramelo */
+  --cor-fundo: #fff8f0;       /* creme */
+  --cor-card: #ffffff;
+  --cor-texto: #2b2118;
+  --cor-texto-suave: #7a6a5c;
+  --raio: 14px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Faz padding e borda contarem dentro da largura */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.4;
+}
+
+main {
+  padding: 16px;
+  max-width: 600px;     /* no computador, não fica largo demais */
+  margin: 0 auto;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  position: sticky;      /* fica preso no topo ao rolar */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--cor-principal);
+  color: #fff;
+}
+
+.topo h1 {
+  font-size: 1.3rem;
+}
+
+/* ---------- Filtros de categoria ---------- */
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;      /* rolagem lateral no celular */
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.filtro {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--cor-principal);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-principal);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.filtro.ativo {
+  background: var(--cor-principal);
+  color: #fff;
+}
+
+/* ---------- Cards de produto ---------- */
+.lista-produtos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--cor-card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.card-emoji {
+  font-size: 2.4rem;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-fundo);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.card-info {
+  flex: 1;               /* ocupa o espaço que sobrar */
+}
+
+.card-info h3 {
+  font-size: 1.05rem;
+}
+
+.card-info p {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.card-info strong {
+  color: var(--cor-principal);
+}
+
+.btn-adicionar {
+  width: 44px;           /* 44px = tamanho mínimo confortável para o dedo */
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cor-destaque);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-adicionar:active {
+  transform: scale(0.9); /* "afunda" ao tocar */
+}
+
+/* Telas maiores: dois cards por linha */
+@media (min-width: 700px) {
+  main {
+    max-width: 900px;
+  }
+  .lista-produtos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Telas e abas de navegação ---------- */
+main {
+  padding-bottom: 90px;  /* espaço para a barra de abas */
+}
+
+.tela h2 {
+  margin-bottom: 12px;
+}
+
+.abas {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid #eadfd3;
+  padding-bottom: env(safe-area-inset-bottom); /* iPhone com "barrinha" */
+}
+
+.aba {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 10px;
+  border: none;
+  background: none;
+  font-size: 1.4rem;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+
+.aba span {
+  font-size: 0.75rem;
+}
+
+.aba.ativa {
+  color: var(--cor-principal);
+  font-weight: bold;
+}
+
+.contador {
+  position: absolute;
+  top: 4px;
+  left: 55%;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 0.7rem !important;
+  line-height: 20px;
+}
+
+/* ---------- Pedido ---------- */
+.lista-pedido {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.item-pedido {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--cor-card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.item-pedido .nome {
+  flex: 1;
+}
+
+.item-pedido small {
+  display: block;
+  color: var(--cor-texto-suave);
+}
+
+.btn-qtd {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--cor-principal);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--cor-principal);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.vazio {
+  padding: 24px;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.btn-principal,
+.btn-secundario {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--raio);
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.btn-principal {
+  border: none;
+  background: var(--cor-principal);
+  color: #fff;
+}
+
+.btn-secundario {
+  border: 2px solid var(--cor-principal);
+  background: transparent;
+  color: var(--cor-principal);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Aviso rápido (toast) ---------- */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translate(-50%, 20px);
+  max-width: 90%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.aviso.visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Câmera ---------- */
+.dica {
+  color: var(--cor-texto-suave);
+  margin-bottom: 12px;
+}
+
+.area-camera {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #1e1e1e;
+  border-radius: var(--raio);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.area-camera video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.area-camera.ligada video {
+  display: block;
+}
+
+.area-camera.ligada .camera-desligada {
+  display: none;
+}
+
+.camera-desligada {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+}
+
+/* Câmera frontal: espelha como um espelho de verdade */
+video.espelhado {
+  transform: scaleX(-1);
+}
+
+/* "Flash" branco ao tirar a foto */
+.area-camera.flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: flash 0.3s ease-out forwards;
+}
+
+@keyframes flash {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
+}
+
+.botoes-camera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.botoes-camera .btn-principal,
+.botoes-camera .btn-secundario {
+  flex: 1;
+  margin: 0;
+  padding: 12px 6px;
+  font-size: 0.9rem;
+}
+
+/* Botão redondo de disparo, como nos apps de câmera */
+.btn-foto {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 5px solid var(--cor-destaque);
+  background: #fff;
+  cursor: pointer;
+}
+
+.btn-foto:active {
+  transform: scale(0.9);
+}
+
+.btn-arquivo input {
+  display: none;
+}
+
+.tela h3 {
+  margin: 20px 0 10px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.foto {
+  position: relative;
+  background: var(--cor-card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.foto small {
+  display: block;
+  padding: 4px 6px;
+  font-size: 0.65rem;
+  color: var(--cor-texto-suave);
+}
+
+.galeria .vazio {
+  grid-column: 1 / -1;
+}
+
+/* Melhorias para Android e acessibilidade */
+[hidden] { display: none !important; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+.nota-pedido { color: var(--cor-texto-suave); font-size: 0.78rem; line-height: 1.5; margin-top: 6px; }
+.mini-texto { font-size: 0.78rem; font-weight: normal; color: var(--cor-texto-suave); }
+.btn-excluir-foto { position: absolute; right: 3px; top: 3px; border: 0; border-radius: 50%;
+  background: rgba(43,33,24,.85); color: white; width: 26px; height: 26px; font-size: 20px; line-height: 24px; }
+.aviso { z-index: 40; width: max-content; text-align: center; border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { .aviso { transition: none; } }
+
+
+/* Dia 4.1: ajuda visível depois de negar a permissão da câmera. */
+.ajuda-permissao { background: #fff0e5; color: #4d2b20; border: 1px solid #d5a080;
+  border-radius: 12px; padding: 12px 14px; margin: 12px 0; line-height: 1.45; font-size: .85rem; }
+.ajuda-permissao strong { font-size: 1rem; }
+.ajuda-permissao p { margin: 7px 0 0; }
+.ajuda-permissao .nota-ajuda { font-size: .77rem; opacity: .85; }
+/* Dia 4.2: aviso de espaço; 4.3: legendas sob fotos. */
+.dica-fotos { font-size: .76rem; color: var(--cor-texto-suave); line-height: 1.45; margin: 0 0 12px; }
+.legenda-foto { overflow-wrap: anywhere; word-break: break-word; min-height: 2.4em; }
+
+
+/* Dia 5: botão opcional de instalação fornecido pelo Chrome. */
+.btn-instalar { font: inherit; font-size: .86rem; font-weight: 700; color: #fff;
+  border: 1px solid rgba(255,255,255,.65); background: rgba(255,255,255,.16);
+  padding: 9px 13px; border-radius: 12px; cursor: pointer; }
+.btn-instalar:hover { background: rgba(255,255,255,.3); }
+.foto-acoes { display: flex; justify-content: center; padding: 4px 6px 8px; }
+.btn-compartilhar-foto { width: 100%; min-height: 32px; border: 0;
+  background: #f1e0ce; color: #583b2d; border-radius: 8px; cursor: pointer;
+  font-size: 1rem; }
+.foto:has(.foto-acoes) small { padding-bottom: 0; }
+
+
+/* ==========================================================
+   Dia 6 — desafios do projeto final
+   ========================================================== */
+/* Desafio 1: modo escuro automático, conforme o sistema do usuário. */
+:root {
+  color-scheme: light;
+  --cor-topo: #6f4e37;
+  --cor-aba: #ffffff;
+  --cor-borda: #eadfd3;
+  --cor-interacao-texto: #ffffff;
+  --cor-interacao-fundo: #6f4e37;
+}
+.topo { background: var(--cor-topo); }
+.abas { background: var(--cor-aba); border-top-color: var(--cor-borda); }
+.filtro.ativo { color: var(--cor-interacao-texto); background: var(--cor-interacao-fundo); }
+.btn-principal { color: var(--cor-interacao-texto); background: var(--cor-interacao-fundo); }
+.btn-qtd { background: var(--cor-card); }
+
+/* Desafio 3: faixa de conexão mostrada apenas quando offline. */
+.faixa-offline {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  padding: 10px 16px;
+  background: #ffdf9b;
+  color: #392713;
+  text-align: center;
+  font-weight: 650;
+  font-size: .86rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,.12);
+}
+
+/* Desafios 4 e 6: campos de observação e busca por nome. */
+.rotulo-campo { display: block; margin: 0 0 6px; font-weight: 700; font-size: .9rem; }
+.campo-busca, .campo-observacao {
+  width: 100%; padding: 12px 14px; margin-bottom: 12px;
+  color: var(--cor-texto); background: var(--cor-card);
+  border: 1px solid var(--cor-borda); border-radius: 12px;
+  font: inherit; font-size: 1rem;
+}
+.campo-observacao { resize: vertical; min-height: 92px; }
+.campo-busca:focus-visible, .campo-observacao:focus-visible {
+  outline: 3px solid var(--cor-destaque); outline-offset: 2px;
+}
+.campo-busca::placeholder, .campo-observacao::placeholder { color: var(--cor-texto-suave); opacity: .9; }
+.texto-apoio { color: var(--cor-texto-suave); font-size: .82rem; line-height: 1.5; margin: 4px 0 12px; }
+
+/* Desafio 5: buscar cafeterias no Google Maps. */
+.bloco-gps { margin-top: 24px; padding: 16px; background: var(--cor-card); border-radius: 14px; box-shadow: var(--sombra); }
+.bloco-gps h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.bloco-gps .btn-secundario { margin-bottom: 5px; }
+.link-mapa { display: inline-block; padding: 9px 0; font-weight: 700; color: var(--cor-principal); overflow-wrap: anywhere; }
+.mensagem-sem-resultados { grid-column: 1/-1; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --cor-principal: #e0ae83;
+    --cor-destaque: #a87248;
+    --cor-fundo: #181412;
+    --cor-card: #29221e;
+    --cor-texto: #f6eee6;
+    --cor-texto-suave: #c1ada0;
+    --cor-topo: #251c19;
+    --cor-aba: #251c19;
+    --cor-borda: #59493d;
+    --cor-interacao-texto: #1c140f;
+    --cor-interacao-fundo: #e0ae83;
+    --sombra: 0 2px 8px rgba(0, 0, 0, .3);
+  }
+  .card-emoji { background: #362b24; }
+  .filtro.ativo { border-color: #e0ae83; }
+  .btn-adicionar { color: #1c140f; }
+  .btn-compartilhar-foto { background: #544034; color: #fff3e9; }
+  .ajuda-permissao { background: #423027; color: #fff0e3; border-color: #86664e; }
+  .foto small { color: var(--cor-texto-suave); }
+}
+
+
+/* ===========================================================
+   Avaliação do 4º bimestre — destaque da funcionalidade escolhida:
+   BUSCA POR NOME.
+   =========================================================== */
+.linha-busca { display: flex; gap: 8px; align-items: stretch; }
+.linha-busca .campo-busca { flex: 1; min-width: 0; }
+.btn-limpar-busca {
+  align-self: flex-start; padding: 12px 13px; border: 1px solid var(--cor-borda);
+  border-radius: 12px; background: var(--cor-card); color: var(--cor-texto);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.contador-resultado { margin: -2px 0 12px; }
+.atalhos-observacao { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 8px; }
+.atalho-observacao {
+  border: 1px solid var(--cor-principal); border-radius: 999px; padding: 7px 11px;
+  background: transparent; color: var(--cor-principal); font: inherit;
+  font-size: .81rem; font-weight: 650; cursor: pointer;
+}
+.atalho-observacao:active { background: var(--cor-borda); }
+.rodape-observacao { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.rodape-observacao .texto-apoio { flex: 1; margin: 0; }
+.contador-caracteres { color: var(--cor-texto-suave); font-size: .75rem; white-space: nowrap; }
+.btn-texto { border: none; background: none; color: var(--cor-principal);
+  font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline;
+  cursor: pointer; padding: 7px 0; margin-bottom: 12px; }
+.btn-texto:disabled { opacity: .45; cursor: default; }
+
+/* Busca por nome — nova funcionalidade apresentada nesta entrega.
+   A seção se destaca visualmente, mas funciona também em telas pequenas. */
+.painel-busca {
+  background: var(--cor-card);
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  margin: 0 0 16px;
+}
+.cabecalho-busca { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.cabecalho-busca h2 { font-size: 1.17rem; line-height: 1.25; }
+.etiqueta-busca {
+  background: var(--cor-fundo); color: var(--cor-principal);
+  font-size: .68rem; font-weight: 750; border-radius: 999px;
+  border: 1px solid var(--cor-borda); padding: 5px 9px;
+}
+.ajuda-busca { font-size: .82rem; line-height: 1.5; color: var(--cor-texto-suave); margin-bottom: 12px; }
+.painel-busca .linha-busca { align-items: stretch; }
+.painel-busca .campo-busca, .painel-busca .btn-limpar-busca { margin-bottom: 0; }
+.painel-busca .btn-limpar-busca { align-self: stretch; }
+.painel-busca .contador-resultado { margin: 10px 0 0; font-size: .81rem; font-weight: 700; }
+@media (max-width: 350px) {
+  .painel-busca { padding: 12px; }
+  .painel-busca .btn-limpar-busca { padding: 9px; }
+}

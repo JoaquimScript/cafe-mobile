@@ -1,0 +1,23 @@
+Café Mobile – Verificação técnica da atividade Busca por Nome
+Data: 12/11/2026
+
+RESULTADO
+- 18 de 18 testes de interface e lógica: APROVADOS.
+- Sem erros JavaScript detectados durante os testes.
+- Arquivo ZIP original comparado com os arquivos-fonte: idêntico.
+- HTML, referências aos recursos, ícones, Manifest e sintaxe JS: verificados.
+- Testes simulados de Service Worker (instalação do cache, rede, fallback offline e escopo): APROVADOS.
+- Projeto Android: arquivos web coincidem com versão do site, XML válido e wrapper Gradle íntegro.
+
+FUNCIONALIDADE DA ATIVIDADE
+Busca por nome: digitando "frappe" aparece "Frappé"; a busca ignora maiúsculas e acentos, funciona com o filtro por categoria, informa resultados, trata "nenhum encontrado" e permite limpar a pesquisa.
+
+OUTROS TESTES
+Carrinho, quantidades, total, observações, texto do compartilhamento, finalização simulada, aviso offline, GPS simulado, permissão negada da câmera, importação/legenda/exclusão de fotos, modo escuro e layout móvel sem rolagem horizontal.
+
+LIMITAÇÕES IMPORTANTES
+A interface e a lógica foram executadas no Chromium em uma página de teste que carregou o HTML, CSS e JavaScript diretamente. O ambiente bloqueou o acesso por endereço HTTP, então não foi possível testar a navegação pelo link do GitHub Pages, a instalação real do PWA ou um Service Worker ativo dentro de um navegador conectado à URL. O Service Worker foi validado separadamente com APIs simuladas.
+O APK Android não foi compilado: não há SDK Android instalado neste ambiente. A câmera e o GPS físicos não foram testados em aparelho. Os testes não garantem ausência de problemas específicos em versões de celulares ou navegadores.
+
+ENTREGA
+O projeto do ZIP contém os códigos HTML, CSS, JS, manifest.json, sw.js, ícones e o documento da atividade. Para entregar no Microsoft Teams, anexe o ZIP completo. Para publicar no GitHub Pages, extraia e envie o conteúdo, com index.html na raiz.
