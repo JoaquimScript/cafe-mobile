@@ -607,3 +607,10 @@ button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-d
   .painel-busca { padding: 12px; }
   .painel-busca .btn-limpar-busca { padding: 9px; }
 }
+
+/* Recuperação — observação no pedido e prévia do compartilhamento. */
+.painel-observacao { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: 16px; padding: 16px; margin: 12px 0 16px; box-shadow: var(--sombra); }
+.painel-observacao h3 { font-size: 1.1rem; }
+.previa-pedido { background: var(--cor-fundo); border: 1px solid var(--cor-borda); padding: 12px; border-radius: 12px; }
+.previa-pedido h4 { font-size: .85rem; margin: 0 0 8px; color: var(--cor-texto-suave); }
+.previa-pedido pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .85rem; line-height: 1.5; margin: 0; color: var(--cor-texto); }

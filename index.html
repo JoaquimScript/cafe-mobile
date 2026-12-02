@@ -32,7 +32,7 @@
       <section class="painel-busca" aria-labelledby="titulo-busca">
         <div class="cabecalho-busca">
           <h2 id="titulo-busca">🔎 Busca por nome</h2>
-          <span class="etiqueta-busca">Funcionalidade da atividade</span>
+          <span class="etiqueta-busca">Atividade anterior</span>
         </div>
         <p class="ajuda-busca">Digite o nome de um produto para filtrar o cardápio na hora. A busca aceita letras maiúsculas e nomes sem acento.</p>
         <div role="search" aria-label="Pesquisar produtos no cardápio">
@@ -74,7 +74,13 @@
         <span>Total</span>
         <strong id="total-pedido">R$ 0,00</strong>
       </div>
-      <!-- Dia 6: observação guardada no localStorage e enviada junto no compartilhamento. -->
+      <!-- Recuperação: observações e prévia do pedido compartilhado. -->
+      <section class="painel-observacao" aria-labelledby="titulo-observacao">
+      <div class="cabecalho-busca">
+        <h3 id="titulo-observacao">📝 Observação no pedido</h3>
+        <span class="etiqueta-busca">Recuperação — 4º bimestre</span>
+      </div>
+      <p class="texto-apoio">Personalize seu pedido e confira a mensagem antes de compartilhar.</p>
       <label class="rotulo-campo" for="observacao-pedido">Observação para o pedido</label>
       <textarea id="observacao-pedido" class="campo-observacao" rows="3" maxlength="400"
                 placeholder="Ex.: Sem açúcar e com leite vegetal"></textarea>
@@ -89,6 +95,11 @@
         <span id="contador-observacao" class="contador-caracteres" aria-live="polite">0/400</span>
       </div>
       <button id="btn-limpar-observacao" class="btn-texto" type="button">Limpar observação</button>
+      <div class="previa-pedido">
+        <h4>Prévia do pedido compartilhado</h4>
+        <pre id="previa-resumo-pedido" aria-label="Resumo do pedido">Adicione produtos ao pedido para visualizar o resumo.</pre>
+      </div>
+      </section>
       <button id="btn-finalizar" class="btn-principal">Finalizar pedido</button>
       <button id="btn-compartilhar-pedido" class="btn-secundario">📤 Compartilhar pedido</button>
       <p class="nota-pedido">Aplicativo escolar de demonstração: finalizar não envia o pedido a um estabelecimento.</p>

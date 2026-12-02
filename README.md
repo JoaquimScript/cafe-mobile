@@ -31,3 +31,6 @@ O usuário começa a digitar no campo **Nome do produto** e a lista muda imediat
 As demais telas de pedido, câmera, galeria, GPS e os recursos do PWA das etapas anteriores continuam no projeto. Finalizar o pedido simula a operação, não envia uma compra a um estabelecimento.
 
 **Importante:** esta entrega demonstra a funcionalidade de busca. Ela precisa ser diferente daquela apresentada na aula anterior, conforme as instruções do professor.
+
+## Recuperação — 4º bimestre
+Funcionalidade escolhida: **Observação no pedido** (diferente da busca por nome). O campo com armazenamento local e atalhos foi aprimorado com uma prévia em tempo real do texto compartilhado. Para testar, adicione um produto, abra Pedido, digite uma observação, altere a quantidade, confira a prévia, recarregue e compartilhe. Ao finalizar o pedido, a observação é limpa.

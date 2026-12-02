@@ -19,10 +19,18 @@ const observacaoPedido = document.querySelector('#observacao-pedido');
 const contadorObservacao = document.querySelector('#contador-observacao');
 const btnLimparObservacao = document.querySelector('#btn-limpar-observacao');
 
+// Recuperação: a mesma função de resumo usada no compartilhamento alimenta a prévia.
+function atualizarPreviaPedido() {
+  const previa = document.querySelector('#previa-resumo-pedido');
+  if (!previa) return;
+  previa.textContent = pedido.length ? montarResumoPedido() : 'Adicione produtos ao pedido para visualizar o resumo.';
+}
+
 function atualizarContadorObservacao() {
   const usados = observacaoPedido.value.length;
   contadorObservacao.textContent = `${usados}/${observacaoPedido.maxLength}`;
   btnLimparObservacao.disabled = usados === 0;
+  atualizarPreviaPedido();
 }
 
 function salvarObservacaoPedido() {

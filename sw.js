@@ -1,6 +1,6 @@
 // Dia 5: Service Worker que mantém o Café Mobile disponível offline.
 // Ao publicar uma mudança, altere CACHE_VERSION para atualizar as cópias.
-const CACHE_VERSION = 'cafe-mobile-busca-por-nome-v3';
+const CACHE_VERSION = 'cafe-mobile-recuperacao-observacao-v4';
 const PRECACHE = [
   './', './index.html', './css/style.css', './js/dados.js',
   './js/app.js', './js/camera.js', './js/pwa.js', './js/dia6.js',

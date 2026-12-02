@@ -257,6 +257,8 @@ function mostrarPedido() {
 
   document.querySelector("#btn-finalizar").disabled = pedido.length === 0;
   document.querySelector("#btn-compartilhar-pedido").disabled = pedido.length === 0;
+  // Atualiza a prévia quando itens ou quantidades mudam; dia6.js carrega depois.
+  if (typeof atualizarPreviaPedido === "function") atualizarPreviaPedido();
 }
 
 function finalizarPedido() {
