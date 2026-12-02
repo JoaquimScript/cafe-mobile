@@ -50,10 +50,6 @@ function montarResumoPedido() {
     linhas.push(`${item.quantidade}x ${item.nome} - ${formatarPreco(item.preco * item.quantidade)}`);
   }
   linhas.push('Total: ' + formatarPreco(calcularTotal()));
-  // Dia 6: inclua a observação somente quando tiver conteúdo.
-  const campo = document.querySelector('#observacao-pedido');
-  const observacao = campo ? campo.value.trim() : '';
-  if (observacao) linhas.push('Observação: ' + observacao);
   return linhas.join('\n');
 }
 

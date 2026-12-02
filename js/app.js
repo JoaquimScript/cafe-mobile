@@ -257,8 +257,6 @@ function mostrarPedido() {
 
   document.querySelector("#btn-finalizar").disabled = pedido.length === 0;
   document.querySelector("#btn-compartilhar-pedido").disabled = pedido.length === 0;
-  // Atualiza a prévia quando itens ou quantidades mudam; dia6.js carrega depois.
-  if (typeof atualizarPreviaPedido === "function") atualizarPreviaPedido();
 }
 
 function finalizarPedido() {
@@ -267,11 +265,6 @@ function finalizarPedido() {
   }
   vibrar([100, 50, 100, 50, 200]); // padrão "comemoração"
   mostrarAviso("Pedido finalizado (simulação)! Total: " + formatarPreco(calcularTotal()));
-  // Dia 6: após finalizar, também limpamos a observação do pedido.
-  const campoObservacao = document.querySelector("#observacao-pedido");
-  campoObservacao.value = "";
-  try { localStorage.removeItem("observacao-pedido"); } catch (erro) { console.warn(erro); }
-  if (typeof atualizarContadorObservacao === "function") atualizarContadorObservacao();
   pedido = [];
   salvarPedido();
   mostrarPedido();

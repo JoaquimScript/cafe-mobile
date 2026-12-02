@@ -33,4 +33,8 @@ As demais telas de pedido, câmera, galeria, GPS e os recursos do PWA das etapas
 **Importante:** esta entrega demonstra a funcionalidade de busca. Ela precisa ser diferente daquela apresentada na aula anterior, conforme as instruções do professor.
 
 ## Recuperação — 4º bimestre
-Funcionalidade escolhida: **Observação no pedido** (diferente da busca por nome). O campo com armazenamento local e atalhos foi aprimorado com uma prévia em tempo real do texto compartilhado. Para testar, adicione um produto, abra Pedido, digite uma observação, altere a quantidade, confira a prévia, recarregue e compartilhe. Ao finalizar o pedido, a observação é limpa.
+Funcionalidade escolhida: **Modo claro e escuro com seleção manual**, ampliando o modo escuro automático da lista do Dia 6. A busca por nome continua disponível como atividade anterior.
+
+No painel Aparência, escolha Claro, Escuro ou Automático (acompanha o sistema). As cores mudam imediatamente em todas as abas, e a preferência fica salva no localStorage, inclusive ao recarregar ou abrir offline. A funcionalidade de observação no pedido foi removida.
+
+Para demonstrar: alterne entre os três modos, abra as abas Pedido e Meu Café e recarregue a página para conferir a preferência salva. Entregue apenas o link do GitHub Pages e informe a funcionalidade escolhida.

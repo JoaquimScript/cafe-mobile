@@ -478,7 +478,7 @@ button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-d
 /* ==========================================================
    Dia 6 — desafios do projeto final
    ========================================================== */
-/* Desafio 1: modo escuro automático, conforme o sistema do usuário. */
+/* Desafio 1: tema claro, escuro ou automático, conforme escolha do usuário. */
 :root {
   color-scheme: light;
   --cor-topo: #6f4e37;
@@ -507,19 +507,18 @@ button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-d
   box-shadow: 0 2px 5px rgba(0,0,0,.12);
 }
 
-/* Desafios 4 e 6: campos de observação e busca por nome. */
+/* Desafio 6: busca por nome. */
 .rotulo-campo { display: block; margin: 0 0 6px; font-weight: 700; font-size: .9rem; }
-.campo-busca, .campo-observacao {
+.campo-busca {
   width: 100%; padding: 12px 14px; margin-bottom: 12px;
   color: var(--cor-texto); background: var(--cor-card);
   border: 1px solid var(--cor-borda); border-radius: 12px;
   font: inherit; font-size: 1rem;
 }
-.campo-observacao { resize: vertical; min-height: 92px; }
-.campo-busca:focus-visible, .campo-observacao:focus-visible {
+.campo-busca:focus-visible {
   outline: 3px solid var(--cor-destaque); outline-offset: 2px;
 }
-.campo-busca::placeholder, .campo-observacao::placeholder { color: var(--cor-texto-suave); opacity: .9; }
+.campo-busca::placeholder { color: var(--cor-texto-suave); opacity: .9; }
 .texto-apoio { color: var(--cor-texto-suave); font-size: .82rem; line-height: 1.5; margin: 4px 0 12px; }
 
 /* Desafio 5: buscar cafeterias no Google Maps. */
@@ -529,29 +528,27 @@ button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-d
 .link-mapa { display: inline-block; padding: 9px 0; font-weight: 700; color: var(--cor-principal); overflow-wrap: anywhere; }
 .mensagem-sem-resultados { grid-column: 1/-1; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --cor-principal: #e0ae83;
-    --cor-destaque: #a87248;
-    --cor-fundo: #181412;
-    --cor-card: #29221e;
-    --cor-texto: #f6eee6;
-    --cor-texto-suave: #c1ada0;
-    --cor-topo: #251c19;
-    --cor-aba: #251c19;
-    --cor-borda: #59493d;
-    --cor-interacao-texto: #1c140f;
-    --cor-interacao-fundo: #e0ae83;
-    --sombra: 0 2px 8px rgba(0, 0, 0, .3);
-  }
-  .card-emoji { background: #362b24; }
-  .filtro.ativo { border-color: #e0ae83; }
-  .btn-adicionar { color: #1c140f; }
-  .btn-compartilhar-foto { background: #544034; color: #fff3e9; }
-  .ajuda-permissao { background: #423027; color: #fff0e3; border-color: #86664e; }
-  .foto small { color: var(--cor-texto-suave); }
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --cor-principal: #e0ae83;
+  --cor-destaque: #a87248;
+  --cor-fundo: #181412;
+  --cor-card: #29221e;
+  --cor-texto: #f6eee6;
+  --cor-texto-suave: #c1ada0;
+  --cor-topo: #251c19;
+  --cor-aba: #251c19;
+  --cor-borda: #59493d;
+  --cor-interacao-texto: #1c140f;
+  --cor-interacao-fundo: #e0ae83;
+  --sombra: 0 2px 8px rgba(0, 0, 0, .3);
 }
+:root[data-tema="escuro"] .card-emoji { background: #362b24; }
+:root[data-tema="escuro"] .filtro.ativo { border-color: #e0ae83; }
+:root[data-tema="escuro"] .btn-adicionar { color: #1c140f; }
+:root[data-tema="escuro"] .btn-compartilhar-foto { background: #544034; color: #fff3e9; }
+:root[data-tema="escuro"] .ajuda-permissao { background: #423027; color: #fff0e3; border-color: #86664e; }
+:root[data-tema="escuro"] .foto small { color: var(--cor-texto-suave); }
 
 
 /* ===========================================================
@@ -566,21 +563,6 @@ button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-d
   font: inherit; font-weight: 700; cursor: pointer;
 }
 .contador-resultado { margin: -2px 0 12px; }
-.atalhos-observacao { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 8px; }
-.atalho-observacao {
-  border: 1px solid var(--cor-principal); border-radius: 999px; padding: 7px 11px;
-  background: transparent; color: var(--cor-principal); font: inherit;
-  font-size: .81rem; font-weight: 650; cursor: pointer;
-}
-.atalho-observacao:active { background: var(--cor-borda); }
-.rodape-observacao { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.rodape-observacao .texto-apoio { flex: 1; margin: 0; }
-.contador-caracteres { color: var(--cor-texto-suave); font-size: .75rem; white-space: nowrap; }
-.btn-texto { border: none; background: none; color: var(--cor-principal);
-  font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline;
-  cursor: pointer; padding: 7px 0; margin-bottom: 12px; }
-.btn-texto:disabled { opacity: .45; cursor: default; }
-
 /* Busca por nome — nova funcionalidade apresentada nesta entrega.
    A seção se destaca visualmente, mas funciona também em telas pequenas. */
 .painel-busca {
@@ -608,9 +590,12 @@ button:focus-visible, .btn-arquivo:focus-within { outline: 3px solid var(--cor-d
   .painel-busca .btn-limpar-busca { padding: 9px; }
 }
 
-/* Recuperação — observação no pedido e prévia do compartilhamento. */
-.painel-observacao { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: 16px; padding: 16px; margin: 12px 0 16px; box-shadow: var(--sombra); }
-.painel-observacao h3 { font-size: 1.1rem; }
-.previa-pedido { background: var(--cor-fundo); border: 1px solid var(--cor-borda); padding: 12px; border-radius: 12px; }
-.previa-pedido h4 { font-size: .85rem; margin: 0 0 8px; color: var(--cor-texto-suave); }
-.previa-pedido pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .85rem; line-height: 1.5; margin: 0; color: var(--cor-texto); }
+/* Recuperação — seletor de tema claro, escuro e automático. */
+.painel-tema { max-width: 568px; margin: 12px auto 0; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: 14px; box-shadow: var(--sombra); }
+.painel-tema h2 { font-size: 1rem; }
+.painel-tema .texto-apoio { margin: 2px 0 0; font-size: .78rem; }
+.controle-tema { display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; }
+.controle-tema select { color: var(--cor-texto); background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: 10px; padding: 10px; font: inherit; cursor: pointer; min-height: 44px; }
+.controle-tema select:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+@media (max-width: 600px) { .painel-tema { margin-left: 16px; margin-right: 16px; } }
+@media (max-width: 360px) { .controle-tema { width: 100%; } .controle-tema select { flex: 1; min-width: 0; } }

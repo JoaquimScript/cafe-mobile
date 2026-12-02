@@ -1,5 +1,5 @@
 // =============================================================
-// dia6.js — projeto final: online/offline, observações e GPS
+// dia6.js — projeto final: online/offline e GPS
 // Todos os recursos foram pensados para o PWA no GitHub Pages.
 // =============================================================
 
@@ -12,73 +12,6 @@ function atualizarConexao() {
 window.addEventListener('online', atualizarConexao);
 window.addEventListener('offline', atualizarConexao);
 atualizarConexao();
-
-// Desafio 4 — observações no pedido, mantendo o texto após fechar o PWA.
-// Entrega final: contador de caracteres, sugestões rápidas e opção de limpar.
-const observacaoPedido = document.querySelector('#observacao-pedido');
-const contadorObservacao = document.querySelector('#contador-observacao');
-const btnLimparObservacao = document.querySelector('#btn-limpar-observacao');
-
-// Recuperação: a mesma função de resumo usada no compartilhamento alimenta a prévia.
-function atualizarPreviaPedido() {
-  const previa = document.querySelector('#previa-resumo-pedido');
-  if (!previa) return;
-  previa.textContent = pedido.length ? montarResumoPedido() : 'Adicione produtos ao pedido para visualizar o resumo.';
-}
-
-function atualizarContadorObservacao() {
-  const usados = observacaoPedido.value.length;
-  contadorObservacao.textContent = `${usados}/${observacaoPedido.maxLength}`;
-  btnLimparObservacao.disabled = usados === 0;
-  atualizarPreviaPedido();
-}
-
-function salvarObservacaoPedido() {
-  try {
-    if (observacaoPedido.value) {
-      localStorage.setItem('observacao-pedido', observacaoPedido.value);
-    } else {
-      localStorage.removeItem('observacao-pedido');
-    }
-  } catch (erro) {
-    mostrarAviso('Não foi possível guardar a observação neste dispositivo.');
-  }
-  atualizarContadorObservacao();
-}
-
-try {
-  observacaoPedido.value = localStorage.getItem('observacao-pedido') || '';
-} catch (erro) {
-  observacaoPedido.value = '';
-}
-observacaoPedido.addEventListener('input', salvarObservacaoPedido);
-
-for (const atalho of document.querySelectorAll('.atalho-observacao')) {
-  atalho.addEventListener('click', function () {
-    const texto = atalho.dataset.observacao;
-    const atual = observacaoPedido.value.trim();
-    // Não duplica o mesmo atalho ao tocar várias vezes.
-    if (atual.toLocaleLowerCase('pt-BR').includes(texto.toLocaleLowerCase('pt-BR'))) {
-      mostrarAviso('Esta observação já foi adicionada.');
-      return;
-    }
-    const novaObservacao = atual ? `${atual}; ${texto}` : texto;
-    if (novaObservacao.length > observacaoPedido.maxLength) {
-      mostrarAviso('O limite de caracteres da observação foi atingido.');
-      return;
-    }
-    observacaoPedido.value = novaObservacao;
-    salvarObservacaoPedido();
-    observacaoPedido.focus();
-  });
-}
-
-btnLimparObservacao.addEventListener('click', function () {
-  observacaoPedido.value = '';
-  salvarObservacaoPedido();
-  observacaoPedido.focus();
-});
-atualizarContadorObservacao();
 
 // Desafio 5 — pedir permissão de localização somente após toque.
 const btnLocalizar = document.querySelector('#btn-localizar');

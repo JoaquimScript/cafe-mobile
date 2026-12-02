@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6f4e37" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#251c19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#6f4e37" id="cor-tema">
+  <script src="js/tema.js"></script>
   <title>Café Mobile</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.json">
@@ -19,6 +19,22 @@
     <!-- Dia 5: aparece quando o navegador permite instalar o PWA. -->
     <button id="btn-instalar" class="btn-instalar" hidden>⬇ Instalar</button>
   </header>
+
+  <!-- Recuperação: escolha manual ou automática do tema, em todas as telas. -->
+  <section class="painel-tema" aria-labelledby="titulo-tema">
+    <div>
+      <h2 id="titulo-tema">Aparência</h2>
+      <p class="texto-apoio">Escolha o tema do aplicativo.</p>
+    </div>
+    <label class="controle-tema" for="seletor-tema">
+      <span class="rotulo-tema">Tema</span>
+      <select id="seletor-tema">
+        <option value="automatico">⚙ Automático</option>
+        <option value="claro">☀ Claro</option>
+        <option value="escuro">☾ Escuro</option>
+      </select>
+    </label>
+  </section>
 
   <!-- Dia 6: aparece automaticamente quando o navegador informa que está offline. -->
   <div id="faixa-offline" class="faixa-offline" role="status" aria-live="polite" hidden>
@@ -74,32 +90,6 @@
         <span>Total</span>
         <strong id="total-pedido">R$ 0,00</strong>
       </div>
-      <!-- Recuperação: observações e prévia do pedido compartilhado. -->
-      <section class="painel-observacao" aria-labelledby="titulo-observacao">
-      <div class="cabecalho-busca">
-        <h3 id="titulo-observacao">📝 Observação no pedido</h3>
-        <span class="etiqueta-busca">Recuperação — 4º bimestre</span>
-      </div>
-      <p class="texto-apoio">Personalize seu pedido e confira a mensagem antes de compartilhar.</p>
-      <label class="rotulo-campo" for="observacao-pedido">Observação para o pedido</label>
-      <textarea id="observacao-pedido" class="campo-observacao" rows="3" maxlength="400"
-                placeholder="Ex.: Sem açúcar e com leite vegetal"></textarea>
-      <!-- Atividade final: sugestões rápidas para escrever sem precisar digitar tudo. -->
-      <div class="atalhos-observacao" aria-label="Sugestões de observação">
-        <button type="button" class="atalho-observacao" data-observacao="Sem açúcar">Sem açúcar</button>
-        <button type="button" class="atalho-observacao" data-observacao="Leite vegetal">Leite vegetal</button>
-        <button type="button" class="atalho-observacao" data-observacao="Para viagem">Para viagem</button>
-      </div>
-      <div class="rodape-observacao">
-        <p class="texto-apoio">A observação é salva neste dispositivo e aparece no pedido compartilhado.</p>
-        <span id="contador-observacao" class="contador-caracteres" aria-live="polite">0/400</span>
-      </div>
-      <button id="btn-limpar-observacao" class="btn-texto" type="button">Limpar observação</button>
-      <div class="previa-pedido">
-        <h4>Prévia do pedido compartilhado</h4>
-        <pre id="previa-resumo-pedido" aria-label="Resumo do pedido">Adicione produtos ao pedido para visualizar o resumo.</pre>
-      </div>
-      </section>
       <button id="btn-finalizar" class="btn-principal">Finalizar pedido</button>
       <button id="btn-compartilhar-pedido" class="btn-secundario">📤 Compartilhar pedido</button>
       <p class="nota-pedido">Aplicativo escolar de demonstração: finalizar não envia o pedido a um estabelecimento.</p>
@@ -162,7 +152,7 @@
   <script src="js/camera.js"></script>
   <!-- Dia 5: registra Service Worker, instala e compartilha. -->
   <script src="js/pwa.js"></script>
-  <!-- Dia 6 + entrega final: offline, observações e GPS. -->
+  <!-- Dia 6 + entrega final: offline e GPS. -->
   <script src="js/dia6.js"></script>
 </body>
 </html>
